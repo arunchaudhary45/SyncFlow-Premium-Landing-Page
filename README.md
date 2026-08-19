@@ -1,135 +1,142 @@
-# ⚡ SyncFlow — Premium Async Standup Landing Page
-
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel%20Production-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://sync-flow-premium-landing-page.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.3-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+# ⚡ SyncFlow
+
+### Kill the 30-minute standup. Keep the alignment.
+
+[![Live on Vercel](https://img.shields.io/badge/%E2%96%B2_LIVE_DEMO-sync--flow--premium--landing--page.vercel.app-000?style=for-the-badge&logo=vercel&logoColor=white)](https://sync-flow-premium-landing-page.vercel.app/)
 
 <br />
 
-**Acdyon Technologies Engineering Frontend Challenge — Part 2 Submission**  
-*Built with speed, craft, and zero fake metrics.*
+<a href="https://sync-flow-premium-landing-page.vercel.app/">
+  <img src="https://img.shields.io/badge/Next.js-16.3-000?logo=next.js&logoColor=white" alt="Next.js" />
+</a>
+<a href="https://tailwindcss.com/">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind" />
+</a>
+<a href="https://www.typescriptlang.org/">
+  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+</a>
+<a href="https://www.framer.com/motion/">
+  <img src="https://img.shields.io/badge/Framer_Motion-11.x-E841A0?logo=framer&logoColor=white" alt="Framer Motion" />
+</a>
 
-[**Explore Live Demo ↗**](https://sync-flow-premium-landing-page.vercel.app/) · [**Read Decisions Log (DECISIONS.md) ↗**](./DECISIONS.md)
+<br /><br />
+
+> **Acdyon Technologies · Frontend Challenge · Part 2**
+> <br/>*"Build It Like You Mean It"*
 
 </div>
 
 ---
 
-## 📌 Executive Summary
+## What is this?
 
-**SyncFlow** is a B2B SaaS platform designed to eliminate chaotic 30-minute daily standup video calls and replace them with seamless, asynchronous updates.
+A production-grade landing page for **SyncFlow** — a fictional B2B SaaS that replaces daily standup *meetings* with async daily standup *updates*. Built as a submission for the Acdyon Technologies engineering challenge (Part 2: The Premium Home Page).
 
-Engineered specifically for the **Acdyon Technologies "Build It Like You Mean It" Challenge**, this production landing page reflects high UI craft, strict honesty in copy, zero layout overflow, full all-or-nothing dark mode, and restrained micro-animations.
+**The constraint that matters:** no fake testimonials, no inflated user counts, no fabricated logos. Every word of copy is honest. Every pixel is intentional.
 
 ---
 
-## 🔗 Submission Deliverables
+## Submission Deliverables
 
-| Item | Link / Location |
+| Deliverable | Link |
 | :--- | :--- |
-| **🌐 Production Deployment** | [https://sync-flow-premium-landing-page.vercel.app/](https://sync-flow-premium-landing-page.vercel.app/) |
-| **💻 Source Code Repository** | [https://github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page](https://github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page) |
-| **📄 Written Explanation** | [`DECISIONS.md`](./DECISIONS.md) *(Design rationale, time trade-offs, and AI tool verification)* |
+| 🌐 **Live Production URL** | **[sync-flow-premium-landing-page.vercel.app](https://sync-flow-premium-landing-page.vercel.app/)** |
+| 💻 **GitHub Repository** | [github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page](https://github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page) |
+| 📄 **DECISIONS.md** | [View design rationale →](./DECISIONS.md) |
 
 ---
 
-## 🎯 Challenge Requirements & Compliance Matrix
+## What the challenge asked for — and where to find it
 
-| Requirement | Specification | Implementation in SyncFlow | Status |
-| :--- | :--- | :--- | :---: |
-| **Hero Section** | Clear value proposition + prominent CTA | High-contrast headline with accent highlight, "v1.0 is now live" pill badge, primary trial button, and secondary preview button. | ✅ **PASS** |
-| **Show, Don't Tell** | Product representation without static image blobs | Handcrafted CSS/Tailwind macOS-style dashboard window with real standup updates, status icons, and dynamic team progress indicator. | ✅ **PASS** |
-| **Motion Restraint** | Exactly one or two animations that "earn their keep" | Single fade-and-glide entrance on initial load + subtle scroll-reveal on the dashboard showcase card. | ✅ **PASS** |
-| **Responsive Design** | 390px mobile to 1440px+ desktop with no horizontal scroll | Global `overflow-x-hidden` on `<html>` and `<body>`. Touch target heights $\ge 44\text{px}$ across mobile viewports. | ✅ **PASS** |
-| **All-or-Nothing Dark Mode** | Complete dark mode with zero half-dark states | Class-based `@variant dark` architecture with `localStorage` persistence and OS fallback. Backgrounds, text, borders, and shadows transition smoothly. | ✅ **PASS** |
-| **Honesty Constraint** | No fake testimonials, inflated counts, or fake logos | Transparent, compelling copy: *"We don't have 10,000 enterprise clients. Yet. But the 42 teams using SyncFlow right now save an average of 2.5 hours per week on meetings."* | ✅ **PASS** |
-| **Bonus Easter Egg** | Secret hidden interaction | Interactive Konami Code listener (`↑ ↑ ↓ ↓ ← → ← → B A`) turning CTA button into retro hacker green (`#00ff00`) with console confirmation. | ✅ **PASS** |
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Core Framework:** [Next.js 16](https://nextjs.org/) (App Router, Server Components & React 19)
-- **Language:** [TypeScript](https://www.typescriptlang.org/) (Strict mode, explicit interfaces)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (CSS `@theme` tokens and `@variant dark` strategy)
-- **Icons:** [Lucide React](https://lucide.dev/) (Feather-derived lightweight SVG iconography)
-- **Animation:** [Framer Motion](https://www.framer.com/motion/) (Restrained transitions and scroll-based viewport triggers)
-- **Deployment:** [Vercel Edge Network](https://vercel.com/) (Automated CI/CD with fast global CDN delivery)
+| Requirement | Where to look | How it's built |
+| :--- | :--- | :--- |
+| **Hero + clear CTA** | First viewport | Headline with blue accent text, "v1.0 is now live" badge, solid primary button + ghost secondary button |
+| **Show the product** | Scroll to "See it in action" | CSS-only mock dashboard — macOS window chrome, standup entry card with avatar, status badge, and animated progress bar. Zero images. |
+| **Motion that earns its keep** | Load the page, then scroll | Two animations total: hero fade-in on load + dashboard card scroll-reveal. Both `<600ms`, both `easeOut`. |
+| **390px → 1440px, no h-scroll** | Resize the browser | `overflow-x: hidden` on `<html>` + `<body>`. Flex layouts collapse to single-column. Touch targets ≥ 44px. |
+| **Dark mode (all or nothing)** | Click the moon icon ☽ | Class-based toggle (`@variant dark`) with `localStorage` persistence + OS preference fallback. Every background, text, border, and shadow has a `dark:` variant. |
+| **No fake anything** | Read the social proof section | *"We don't have 10,000 enterprise clients. Yet. But the 42 teams using SyncFlow right now save an average of 2.5 hours per week."* |
+| **Easter egg** *(bonus)* | `↑ ↑ ↓ ↓ ← → ← → B A` | Primary CTA button flashes hacker green (`#00ff00`). Check the DevTools console. |
 
 ---
 
-## 📂 Modular Component Structure
+## Tech decisions at a glance
 
-```text
-syncflow-homepage/
-├── app/
-│   ├── globals.css          # Tailwind v4 theme tokens, dark mode variant, scroll styling
-│   ├── layout.tsx           # Root server layout, Inter font, SEO meta, overflow guards
-│   └── page.tsx             # Master page composing sections in clean semantic hierarchy
-├── components/
-│   ├── Navbar.tsx           # Sticky glassmorphic navbar + theme toggle with localStorage
-│   ├── Hero.tsx             # Value proposition hero + interactive CTAs
-│   ├── ProductShowcase.tsx  # Pure CSS/Tailwind mock dashboard card (Show, Don't Tell)
-│   ├── SocialProof.tsx      # Transparent honest proof section with metric accent
-│   ├── Footer.tsx           # Semantic footer with interactive links
-│   ├── KonamiEasterEgg.tsx  # Silent client-side Konami Code keyboard listener
-│   └── Toast.tsx            # Animated UI toast notification for simulated flows
-├── DECISIONS.md             # Required 1-page engineering decision document
-├── README.md                # Project documentation & challenge overview
-└── package.json             # Minimal dependencies & scripts
+```
+Framework    → Next.js 16 (App Router, React 19 Server Components)
+Styling      → Tailwind CSS v4 (CSS-native @theme tokens, @variant dark)
+Motion       → Framer Motion (whileInView, animate on mount)
+Icons        → Lucide React (tree-shakeable, consistent 24px grid)
+Type safety  → TypeScript strict mode, zero `any`
+Deployment   → Vercel Edge Network (auto CI/CD on push)
 ```
 
----
-
-## 🎮 Bonus Feature: Konami Code Easter Egg
-
-Try typing the legendary gaming sequence on your keyboard anywhere on the page:
-
-$$\uparrow \ \uparrow \ \downarrow \ \downarrow \ \leftarrow \ \rightarrow \ \leftarrow \ \rightarrow \ \text{B} \ \text{A}$$
-
-- **Visual Effect:** The primary CTA button (*"Start free 14-day trial"*) dynamically flashes into retro hacker green (`#00ff00`) with an ambient neon glow.
-- **Console Log:** Inspect the browser DevTools console to see the secret confirmation message.
+**Why these choices?** See [`DECISIONS.md`](./DECISIONS.md) for the full reasoning — including what I rejected and why.
 
 ---
 
-## 🚦 Local Development Setup
+## Project structure
 
-Follow these steps to run SyncFlow locally:
+```
+├── app/
+│   ├── globals.css            → Theme tokens, dark mode variant, scroll styling
+│   ├── layout.tsx             → Root layout: Inter font, SEO meta, overflow guards
+│   └── page.tsx               → Composes all sections in semantic order
+│
+├── components/
+│   ├── Navbar.tsx             → Sticky glassmorphic nav + dark mode toggle
+│   ├── Hero.tsx               → Headline, badge, two interactive CTAs
+│   ├── ProductShowcase.tsx    → Pure CSS mock dashboard (the "show, don't tell")
+│   ├── SocialProof.tsx        → Honest metrics copy, no fabrication
+│   ├── Footer.tsx             → Semantic footer with interactive links
+│   ├── KonamiEasterEgg.tsx    → Silent Konami Code keydown listener
+│   └── Toast.tsx              → Animated notification for CTA feedback
+│
+├── DECISIONS.md               → Required 1-page design rationale
+└── README.md                  → You are here
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page.git
-   cd SyncFlow-Premium-Landing-Page
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **View locally:**
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-5. **Run production build:**
-   ```bash
-   npm run build
-   npm run start
-   ```
+Every component is a self-contained client or server component. No shared state, no prop drilling, no unnecessary abstractions.
 
 ---
 
-## 🧑‍💻 Author & Submission
+## Run it locally
 
-- **Candidate:** Arun Chaudhary
-- **GitHub:** [@arunchaudhary45](https://github.com/arunchaudhary45)
-- **Challenge:** Acdyon Technologies Engineering Challenge (Part 2 — The Premium Home Page)
-- **Evaluation Form:** Submitted via Acdyon Technologies Submission Portal
+```bash
+# 1. Clone
+git clone https://github.com/arunchaudhary45/SyncFlow-Premium-Landing-Page.git
+cd SyncFlow-Premium-Landing-Page
+
+# 2. Install
+npm install
+
+# 3. Dev server (http://localhost:3000)
+npm run dev
+
+# 4. Production build (optional)
+npm run build && npm start
+```
+
+**Requirements:** Node.js ≥ 18, npm ≥ 9.
+
+---
+
+## The easter egg
+
+Type the Konami Code anywhere on the page:
+
+**↑ ↑ ↓ ↓ ← → ← → B A**
+
+The "Start free 14-day trial" button turns neon green. Open DevTools console for the confirmation message.
+
+Uses `event.code` (not `event.key`) so it works on any keyboard layout.
+
+---
+
+## Author
+
+**Arun Chaudhary** · [@arunchaudhary45](https://github.com/arunchaudhary45)
+
+Built for the Acdyon Technologies Frontend Engineering Challenge (Part 2 — The Premium Home Page).

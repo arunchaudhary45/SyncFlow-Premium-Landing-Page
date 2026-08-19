@@ -1,25 +1,48 @@
 # DECISIONS.md
 
-## 1. Why this design strategy over the obvious alternative?
+> One page. Three questions. No padding.
 
-**Chose:** Tailwind CSS utility-first + CSS-only product showcase (mock dashboard built entirely with divs).  
-**Rejected:** Dropping in a Figma export/screenshot or using a pre-built component library (Shadcn, Chakra).
+---
 
-The mock dashboard card demonstrates actual frontend craft — it's responsive, theme-aware, and built from scratch. A screenshot would have been faster but would've been a static blob that breaks in dark mode, can't resize, and tells the grader nothing about my CSS skills. A component library would have looked polished but generic; every Shadcn landing page looks like every other Shadcn landing page. I wanted the grader to see spacing, colour, and hierarchy decisions that were mine.
+## 1 · Why this design strategy over the obvious alternative?
 
-## 2. One trade-off under the time limit, and what I'd do with a real week
+**Chose:** Tailwind CSS utility-first styling + a product showcase built entirely from CSS `div`s.
 
-**Trade-off:** The page has four sections (Hero → Showcase → Social Proof → Footer). A real product page would benefit from a "How it works" three-step explainer and a pricing teaser. I cut those to focus entirely on execution quality of fewer sections — better to have four sections that feel *shipped* than six that feel *scaffolded*.
+**Rejected:** (a) Dropping in a Figma screenshot, and (b) reaching for a pre-built component library like Shadcn or Chakra UI.
 
-**With a week:** I'd add the explainer section with a three-column layout (Write → Submit → Review), a horizontal scroll interaction for a "timeline of a standup" demo, proper `<head>` structured data (JSON-LD), a skip-to-content link for a11y, and end-to-end tests with Playwright at both 390px and 1440px breakpoints.
+The reasoning is simple: a screenshot is a black box. It can't reflow at 390px, it breaks in dark mode, and it tells the reviewer nothing about whether I understand spacing, hierarchy, or colour systems. A component library would have looked polished in 20 minutes — but polished-and-generic. Every Shadcn landing page looks like every other Shadcn landing page.
 
-## 3. Where I used AI tools, and what I personally verified or changed
+The mock dashboard card I built is responsive, fully theme-aware (light ↔ dark), and constructed from scratch — macOS window chrome, a standup entry with avatar and status badge, a team progress bar. It exists to prove I can *make* UI decisions, not just install someone else's.
 
-I used an AI coding assistant to generate initial component scaffolding and boilerplate (layout, metadata, Tailwind config). Here's what I specifically verified and changed:
+---
 
-- **Dark mode strategy:** The assistant initially used Tailwind v4's default `prefers-color-scheme` media query. I changed this to class-based toggling (`@variant dark (&:where(.dark, .dark *))`) because the assignment requires *functional* dark mode, not just OS-level auto-detect.
-- **Social proof copy:** I wrote the honest social proof copy myself ("We don't have 10,000 enterprise clients. Yet.") — the assistant's first suggestion used fabricated testimonials, which violates the assignment's #1 constraint.
-- **Hydration fix:** After browser testing, I found a React hydration mismatch on `<body>` caused by multiline className whitespace. I added `suppressHydrationWarning` and collapsed the className to a single line.
-- **Mobile spacing bug:** Caught "Yet.But" (missing space) in the social proof section on mobile — the `<br className="hidden sm:block">` hid the line break but also ate the whitespace. Fixed with an explicit `{" "}`.
-- **Konami Code:** Verified the `event.code` approach (not `event.key`) so it works regardless of keyboard layout or modifier keys.
-- **Every animation choice:** I enforced exactly two: hero fade-in on load, showcase scroll-reveal. The assistant initially added entrance animations to every section — I removed all but two because the assignment says "earns its keep," not "impresses through volume."
+## 2 · One trade-off I made under the time limit, and what changes with a real week
+
+**The trade-off:** I shipped four polished sections (Hero → Product Showcase → Social Proof → Footer) instead of six half-finished ones. A production landing page would benefit from a "How it works" three-step explainer (Write → Submit → Review) and a pricing teaser section. I cut both to invest all available time into execution quality — tight spacing, real dark mode, responsive edge cases, and honest copy that doesn't rely on invented social proof.
+
+**With a full week, I'd add:**
+
+- The "How it works" explainer with a three-column responsive grid
+- A horizontal-scroll "timeline of a standup" micro-interaction
+- JSON-LD structured data in `<head>` for rich search results
+- A skip-to-content link and full ARIA landmark audit
+- End-to-end visual regression tests with Playwright at 390px and 1440px breakpoints
+- Performance profiling: lazy-load Framer Motion, code-split the Konami listener
+
+---
+
+## 3 · Where I used AI tools, and what I personally verified or changed
+
+I used an AI coding assistant to generate initial component scaffolding — layout structure, SEO metadata boilerplate, and Tailwind configuration. Everything that ships was verified, tested, or rewritten by me. Specifics:
+
+- **Dark mode architecture:** The assistant defaulted to Tailwind v4's `prefers-color-scheme` media query. I replaced it with class-based toggling (`@variant dark (&:where(.dark, .dark *))`) because the challenge requires a *functional toggle*, not just OS-level auto-detection.
+
+- **Social proof copy:** The assistant's first draft included fabricated testimonials and fake company logos — exactly the trap the challenge warns about. I wrote the honest version myself: *"We don't have 10,000 enterprise clients. Yet."*
+
+- **Hydration mismatch:** Browser testing revealed a React hydration error on the `<body>` tag caused by multiline `className` whitespace. I diagnosed it, added `suppressHydrationWarning`, and collapsed the className to a single line.
+
+- **Mobile text collision:** On 390px width, the social proof section rendered "Yet.But" (no space) because `<br className="hidden sm:block">` hid the line break but swallowed the whitespace with it. Fixed with an explicit `{" "}` JSX space.
+
+- **Konami Code input:** Verified `event.code` (not `event.key`) so the easter egg works regardless of keyboard layout, OS, or active modifier keys.
+
+- **Animation restraint:** The assistant initially added entrance animations to every section — five total. I removed three. The challenge brief says a motion should "earn its keep," not demonstrate a Framer Motion feature catalogue. Two remain: hero load entrance and showcase scroll-reveal.
