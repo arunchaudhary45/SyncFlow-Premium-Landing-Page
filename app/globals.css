@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Global Styles — SyncFlow Landing Page
+   
+   Uses Tailwind CSS v4 with CSS-based configuration.
+   Dark mode is toggled via a `.dark` class on <html>, configured below.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Tailwind v4: Enable class-based dark mode (instead of prefers-color-scheme).
+   This allows manual toggling via a button that adds/removes `.dark` on <html>.
+   -------------------------------------------------------------------------- */
+@variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+   Custom Theme Tokens
+   
+   Extends Tailwind's default theme with our brand colors and fonts.
+   These can be used as utility classes (e.g., `bg-brand`, `text-brand-light`).
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-brand: #2563eb;          /* Primary blue — used for CTAs, accents */
+  --color-brand-light: #3b82f6;    /* Lighter blue — used for hover states */
+  --color-brand-dark: #1d4ed8;     /* Darker blue — used for active states */
+  --color-hacker-green: #00ff00;   /* Konami easter egg color */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Base Styles
+   
+   Sets default body styles and ensures smooth dark mode color transitions.
+   overflow-x: hidden prevents any horizontal scrollbar globally.
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Smooth transition for dark mode color changes on all elements */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar Styling (Webkit browsers)
+   Provides a subtle, themed scrollbar for the page.
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* --------------------------------------------------------------------------
+   Smooth Scrolling
+   Enables smooth scroll behavior for anchor links and scrollIntoView calls.
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --------------------------------------------------------------------------
+   Toast Slide-Up Animation
+   Used by the Toast component for its entrance animation.
+   -------------------------------------------------------------------------- */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
